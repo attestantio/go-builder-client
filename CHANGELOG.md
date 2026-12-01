@@ -1,3 +1,6 @@
+0.10.0:
+  - add gloas trusted builder support: execution payload bid, builder preferences and beacon block submission
+
 0.9.1:
   - regenerate ssz code with dynamic-ssz v1.4.0, matching the version required by go-eth2-client v0.30.2
 

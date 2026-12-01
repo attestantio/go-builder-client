@@ -109,6 +109,14 @@ var endpointTemplates = []*templateReplacement{
 		pattern:     regexp.MustCompile("/builder/header/[0-9]+/0x[0-9a-fA-F]{64}/0x[0-9a-fA-F]{96}"),
 		replacement: []byte("/builder/header/{slot}/{parent_hash}/{pubkey}"),
 	},
+	{
+		pattern:     regexp.MustCompile("/builder/execution_payload_bid/[0-9]+/0x[0-9a-fA-F]{64}/0x[0-9a-fA-F]{64}/0x[0-9a-fA-F]{96}"),
+		replacement: []byte("/builder/execution_payload_bid/{slot}/{parent_hash}/{parent_root}/{proposer_pubkey}"),
+	},
+	{
+		pattern:     regexp.MustCompile("/builder/builder_preferences/0x[0-9a-fA-F]{96}"),
+		replacement: []byte("/builder/builder_preferences/{proposer_pubkey}"),
+	},
 }
 
 // reduceEndpoint reduces an endpoint to its template.

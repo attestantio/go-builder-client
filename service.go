@@ -19,6 +19,7 @@ import (
 	"github.com/attestantio/go-builder-client/api"
 	"github.com/attestantio/go-builder-client/spec"
 	consensusapi "github.com/attestantio/go-eth2-client/api"
+	consensusgloas "github.com/attestantio/go-eth2-client/spec/gloas"
 	"github.com/attestantio/go-eth2-client/spec/phase0"
 )
 
@@ -68,4 +69,38 @@ type UnblindedProposalProvider interface {
 		*api.Response[*consensusapi.VersionedSignedProposal],
 		error,
 	)
+}
+
+// ExecutionPayloadBidProvider is the interface for a provider of execution payload bids (gloas onwards).
+type ExecutionPayloadBidProvider interface {
+	Service
+
+	// ExecutionPayloadBid obtains an execution payload bid.
+	// If the builder has no bid the response data is nil.
+	ExecutionPayloadBid(ctx context.Context,
+		opts *api.ExecutionPayloadBidOpts,
+	) (
+		*api.Response[*consensusgloas.SignedExecutionPayloadBid],
+		error,
+	)
+}
+
+// BuilderPreferencesSubmitter is the interface for a submitter of builder preferences (gloas onwards).
+type BuilderPreferencesSubmitter interface {
+	Service
+
+	// SubmitBuilderPreferences submits builder preferences.
+	SubmitBuilderPreferences(ctx context.Context,
+		opts *api.SubmitBuilderPreferencesOpts,
+	) error
+}
+
+// BeaconBlockSubmitter is the interface for a submitter of signed beacon blocks to a builder (gloas onwards).
+type BeaconBlockSubmitter interface {
+	Service
+
+	// SubmitBeaconBlock submits a signed beacon block.
+	SubmitBeaconBlock(ctx context.Context,
+		opts *api.SubmitBeaconBlockOpts,
+	) error
 }
